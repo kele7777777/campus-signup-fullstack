@@ -1,100 +1,129 @@
+/* 把常用的颜色定义成变量，以后想换主题色，只改这里 */
+:root {
+    --primary: #2457a7;
+    --primary-dark: #1d4687;
+    --bg: #f3f6fb;
+    --text: #243047;
+    --border: #cbd5e1;
+}
 
-/* 1. 设置整个页面的基础样式 */
 body {
     margin: 0;
-    padding: 24px;
     font-family: Arial, "Microsoft YaHei", sans-serif;
-    background-color: #f3f6fb;
-    color: #243047;
+    background-color: var(--bg);
+    color: var(--text);
     line-height: 1.7;
 }
 
-/* 2. 设置页面主标题 */
-h1 {
+/* 顶部横幅：渐变色背景，文字居中 */
+.hero {
+    padding: 56px 24px 72px;
     text-align: center;
-    color: #2457a7;
-    margin-bottom: 32px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #2457a7, #5b8def);
 }
 
-/* 3. 设置活动信息区域 */
-section {
-    max-width: 720px;
-    margin: 0 auto;
+.hero-tag {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 4px 14px;
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+}
+
+.hero h1 {
+    margin: 0 0 12px;
+    font-size: 36px;
+}
+
+.hero-sub {
+    margin: 0 0 24px;
+    opacity: 0.9;
+}
+
+.hero-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-info span {
+    padding: 8px 16px;
+    background-color: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    font-size: 15px;
+}
+
+/* 主体：两列网格布局 */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 24px;
+    max-width: 960px;
+    margin: -40px auto 48px;
+    padding: 0 24px;
+}
+
+.card {
     padding: 28px;
     background-color: #ffffff;
     border-radius: 16px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
-/* 4. 设置活动标题 */
-h2 {
-    margin-top: 0;
-    color: #2457a7;
+/* 名单卡片横跨两列 */
+.list-card {
+    grid-column: 1 / -1;
 }
 
-/* 5. 设置时间、地点的小标题 */
-h3 {
-    margin-top: 24px;
-    margin-bottom: 4px;
+.card h2 {
+    margin: 0 0 16px;
+    color: var(--primary);
+}
+
+.card h3 {
+    margin: 24px 0 8px;
     font-size: 18px;
 }
 
-/* 6. 让页面在窄屏幕上更合适 */
-@media (max-width: 600px) {
-    body {
-        padding: 12px;
-    }
-
-    section {
-        padding: 18px;
-    }
-
-    h1 {
-        font-size: 24px;
-        margin-bottom: 20px;
-    }
+.highlights {
+    margin: 0;
+    padding-left: 20px;
 }
 
-/* 两个卡片之间留空隙 */
-section + section {
-    margin-top: 24px;
-}
-
-/* 表单每一行之间留空隙 */
+/* 表单 */
 form div {
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
-/* 文字标签单独占一行，加粗 */
 label {
     display: block;
     margin-bottom: 6px;
     font-weight: bold;
 }
 
-/* 输入框、下拉框、文本域：占满宽度，圆角，加边框 */
 input, select, textarea {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border);
     border-radius: 8px;
     font-size: 16px;
     font-family: inherit;
     box-sizing: border-box;
 }
 
-/* 点进输入框时，边框变蓝 */
 input:focus, select:focus, textarea:focus {
     outline: none;
-    border-color: #2457a7;
+    border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(36, 87, 167, 0.15);
 }
 
-/* 提交按钮 */
 button {
     width: 100%;
     padding: 12px;
-    background-color: #2457a7;
+    background-color: var(--primary);
     color: #ffffff;
     border: none;
     border-radius: 8px;
@@ -103,11 +132,50 @@ button {
 }
 
 button:hover {
-    background-color: #1d4687;
+    background-color: var(--primary-dark);
 }
 
-/* 正在提交时，按钮变灰 */
 button:disabled {
     background-color: #9aa8bd;
     cursor: not-allowed;
+}
+
+/* 报名名单：每个名字是一个圆角小标签 */
+.count {
+    margin-left: 8px;
+    font-size: 15px;
+    font-weight: normal;
+    color: #64748b;
+}
+
+#list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#list li {
+    padding: 6px 16px;
+    background-color: #e8f0fc;
+    color: var(--primary);
+    border-radius: 999px;
+}
+
+/* 窄屏（手机）：变成一列 */
+@media (max-width: 800px) {
+    .layout {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .card {
+        padding: 20px;
+    }
 }
