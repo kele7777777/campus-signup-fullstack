@@ -63,7 +63,29 @@ app.post("/api/registrations", async function (req, res) {
         res.status(500).json({ message: "服务器出错了，请稍后再试" });
     }
 });
+// 检查管理员密码：密码对了才继续往下走
+function checkAdmin(req, res, next) {
+    const password = process.env.ADMIN_PASSWORD;
 
+    if (!password || req.headers["x-admin-password"] !== password) {
+        return res.status(401).json({ message: "密码错误" });
+    }
+
+    next();
+}
+
+// 管理员获取完整名单
+app.get("/api/admin/registrations", checkAdmin, async function (req, res) {
+    try {
+        const [rows] = await pool.query(
+            "SELECT id, name, student_id AS studentId, phone, grade, remark, created_at AS createdAt FROM registrations ORDER BY id"
+        );
+        res.json(rows);
+    } catch (error) {
+        console.error("查询失败：", error);
+        res.status(500).json({ message: "服务器出错了，请稍后再试" });
+    }
+});
 async function start() {
     try {
         await pool.query("SELECT 1");

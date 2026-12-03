@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报名管理</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .admin { max-width: 960px; margin: 40px auto; padding: 0 24px; }
+        .login { display: flex; gap: 12px; margin-bottom: 20px; }
+        .login input { flex: 1; }
+        .login button { width: 120px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background-color: #f1f5f9; }
+        #message { color: #c0392b; }
+    </style>
+</head>
+<body>
+    <main class="admin">
+        <section class="card">
+            <h2>报名管理</h2>
+
+            <div class="login">
+                <input type="password" id="password" placeholder="请输入管理员密码">
+                <button id="load-button">查看名单</button>
+            </div>
+            <p id="message"></p>
+
+            <table id="table" hidden>
+                <thead>
+                    <tr>
+                        <th>#</th><th>姓名</th><th>学号</th><th>手机</th>
+                        <th>年级</th><th>备注</th><th>报名时间</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        const API_URL = "http://localhost:3000/api/admin/registrations";
+        const passwordInput = document.getElementById("password");
+        const message = document.getElementById("message");
+        const table = document.getElementById("table");
+        const tbody = document.getElementById("tbody");
+
+        document.getElementById("load-button").addEventListener("click", async function () {
+            message.textContent = "";
+
+            try {
+                const response = await fetch(API_URL, {
+                    headers: { "x-admin-password": passwordInput.value }
+                });
+                const result = await response.json();
+
+                if (!response.ok) {
+                    message.textContent = result.message;
+                    table.hidden = true;
+                    return;
+                }
+
+                tbody.innerHTML = "";
+
+                result.forEach(function (item) {
+                    const row = document.createElement("tr");
+                    const cells = [
+                        item.id, item.name, item.studentId, item.phone,
+                        item.grade, item.remark, new Date(item.createdAt).toLocaleString()
+                    ];
+
+                    cells.forEach(function (value) {
+                        const td = document.createElement("td");
+                        td.textContent = value;
+                        row.appendChild(td);
+                    });
+
+                    tbody.appendChild(row);
+                });
+
+                table.hidden = false;
+            } catch (error) {
+                message.textContent = "无法连接服务器，请确认服务器已经启动。";
+            }
+        });
+    </script>
+</body>
+</html>
