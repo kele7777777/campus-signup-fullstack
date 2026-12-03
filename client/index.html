@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园活动报名</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>校园活动报名系统</h1>
+
+    <section>
+        <h2>校园编程交流会</h2>
+
+        <p>
+            欢迎参加校园编程交流会！
+            本次活动将分享编程学习经验、项目开发技巧，
+            帮助同学们提升实践能力。
+        </p>
+
+        <h3>活动时间</h3>
+        <p>2026 年 11 月 5 日 14:00—16:00</p>
+
+        <h3>活动地点</h3>
+        <p>学校教学楼 A 区 302 教室</p>
+    </section>
+    
+    <section>
+        <h2>活动报名</h2>
+
+        <form id="registration-form">
+            <div>
+                <label for="name">姓名</label>
+                <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="请输入姓名"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="student-id">学号</label>
+                <input
+                    type="text"
+                    id="student-id"
+                    name="studentId"
+                    placeholder="请输入学号"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="phone">联系方式</label>
+                <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="请输入手机号"
+                    required
+                >
+            </div>
+
+            <div>
+                <label for="grade">年级</label>
+                <select id="grade" name="grade" required>
+                    <option value="">请选择年级</option>
+                    <option value="大一">大一</option>
+                    <option value="大二">大二</option>
+                    <option value="大三">大三</option>
+                    <option value="大四">大四</option>
+                    <option value="研究生">研究生</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="remark">报名备注（选填）</label>
+                <textarea
+                    id="remark"
+                    name="remark"
+                    placeholder="有屁就放，没屁滚😠"
+                    rows="4"
+                ></textarea>
+            </div>
+
+            <button type="submit">提交报名</button>
+        </form>
+    </section>
+        <section>
+        <h2>报名名单</h2>
+        <p>共 <span id="total">0</span> 人报名</p>
+        <ul id="list"></ul>
+    </section>
+        <script src="script.js"></script>
+</body>
+</html>

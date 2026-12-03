@@ -1,0 +1,113 @@
+
+/* 1. 设置整个页面的基础样式 */
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    background-color: #f3f6fb;
+    color: #243047;
+    line-height: 1.7;
+}
+
+/* 2. 设置页面主标题 */
+h1 {
+    text-align: center;
+    color: #2457a7;
+    margin-bottom: 32px;
+}
+
+/* 3. 设置活动信息区域 */
+section {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+/* 4. 设置活动标题 */
+h2 {
+    margin-top: 0;
+    color: #2457a7;
+}
+
+/* 5. 设置时间、地点的小标题 */
+h3 {
+    margin-top: 24px;
+    margin-bottom: 4px;
+    font-size: 18px;
+}
+
+/* 6. 让页面在窄屏幕上更合适 */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+}
+
+/* 两个卡片之间留空隙 */
+section + section {
+    margin-top: 24px;
+}
+
+/* 表单每一行之间留空隙 */
+form div {
+    margin-bottom: 18px;
+}
+
+/* 文字标签单独占一行，加粗 */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+/* 输入框、下拉框、文本域：占满宽度，圆角，加边框 */
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* 点进输入框时，边框变蓝 */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2457a7;
+    box-shadow: 0 0 0 3px rgba(36, 87, 167, 0.15);
+}
+
+/* 提交按钮 */
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2457a7;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4687;
+}
+
+/* 正在提交时，按钮变灰 */
+button:disabled {
+    background-color: #9aa8bd;
+    cursor: not-allowed;
+}
