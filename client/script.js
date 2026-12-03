@@ -3,7 +3,8 @@ const submitButton = form.querySelector('button[type="submit"]');
 const listElement = document.getElementById("list");
 const totalElement = document.getElementById("total");
 
-const API_URL = "http://localhost:3000/api/registrations";
+const API_URL = "/api/registrations";
+const ADMIN_API_URL = "/api/admin";
 
 let isSubmitting = false;
 
@@ -107,8 +108,83 @@ function clearValidationStates() {
     });
 }
 
-showList();
+// 获取导出按钮和模态框元素
+const exportButton = document.getElementById("export-btn");
+const modal = document.getElementById("password-modal");
+const passwordInput = document.getElementById("admin-password");
+const confirmButton = document.getElementById("confirm-password");
+const cancelButton = document.getElementById("cancel-password");
 
+// 导出按钮点击事件 - 显示模态框
+exportButton.addEventListener("click", function() {
+    modal.style.display = "flex";
+    passwordInput.focus();
+});
+
+// 确认按钮点击事件
+confirmButton.addEventListener("click", async function() {
+    const password = passwordInput.value.trim();
+    if (!password) {
+        showError("请输入密码");
+        return;
+    }
+
+    try {
+        // 发送导出请求（使用用户输入的密码）
+        const response = await fetch(`${ADMIN_API_URL}/export`, {
+            headers: {
+                "x-admin-password": password
+            }
+        });
+
+        if (!response.ok) {
+            const result = await response.json();
+            showError(result.message || "导出失败，请检查密码");
+            return;
+        }
+
+        // 创建下载链接
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '报名统计.csv';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.URL.revokeObjectURL(url);
+        
+        showSuccess("导出成功！");
+        modal.style.display = "none";
+        passwordInput.value = "";
+    } catch (error) {
+        console.error("导出失败：", error);
+        showError("导出失败，请重试");
+    }
+});
+
+// 取消按钮点击事件
+cancelButton.addEventListener("click", function() {
+    modal.style.display = "none";
+    passwordInput.value = "";
+});
+
+// 按Enter键确认
+passwordInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        confirmButton.click();
+    }
+});
+
+// 点击模态框外部关闭
+modal.addEventListener("click", function(e) {
+    if (e.target === modal) {
+        modal.style.display = "none";
+        passwordInput.value = "";
+    }
+});
+
+// 表单提交事件
 form.addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -185,7 +261,8 @@ form.addEventListener("submit", async function (event) {
             return;
         }
 
-        await showList();
+       await showList();
+       
         showSuccess("报名成功！欢迎参加校园编程交流会。");
         form.reset();
         clearValidationStates();

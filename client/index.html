@@ -74,11 +74,26 @@
             </form>
         </section>
 
-        <section class="card list-card">
-            <h2>报名名单 <span class="count">共 <span id="total">0</span> 人</span></h2>
+                <section class="card list-card">
+            <div class="list-header">
+                <h2>报名名单 <span class="count">共 <span id="total">0</span> 人</span></h2>
+                <button id="export-btn" class="export-button">导出统计</button>
+            </div>
             <ul id="list"></ul>
         </section>
     </main>
+
+    <!-- 弹窗放在 main 外面，避免被卡片的 transform 影响定位 -->
+    <div id="password-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>管理员验证</h3>
+            <input type="password" id="admin-password" placeholder="请输入管理员密码">
+            <div class="modal-buttons">
+                <button id="confirm-password">确认</button>
+                <button id="cancel-password">取消</button>
+            </div>
+        </div>
+    </div>
 
     <script src="script.js"></script>
 </body>
