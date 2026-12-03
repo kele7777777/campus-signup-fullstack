@@ -176,7 +176,12 @@ form.addEventListener("submit", async function (event) {
         const result = await response.json();
 
         if (!response.ok) {
-            showError(result.message || "报名失败，请重试");
+            // 如果是学号重复错误，特别处理学号字段
+            if (result.message && result.message.includes("学号")) {
+                setFieldError("student-id", result.message);
+            } else {
+                showError(result.message || "报名失败，请重试");
+            }
             return;
         }
 
