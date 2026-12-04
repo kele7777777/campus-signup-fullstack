@@ -21,7 +21,13 @@ const pool = mysql.createPool({
     allowPublicKeyRetrieval: true,
     ssl: process.env.DB_SSL === "true"
         ? { minVersion: "TLSv1.2", rejectUnauthorized: true }
-        : undefined
+        : undefined,
+        timezone: "Z"
+});
+
+// 每次建立新连接时，明确让数据库用 UTC 时间
+pool.pool.on("connection", function (connection) {
+    connection.query("SET time_zone = '+00:00'");
 });
 
 // 门卫：没设密码，或者密码不对，一律拒绝
