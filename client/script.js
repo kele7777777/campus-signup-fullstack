@@ -108,6 +108,7 @@ function clearValidationStates() {
     });
 }
 
+showList();
 // 获取导出按钮和模态框元素
 const exportButton = document.getElementById("export-btn");
 const modal = document.getElementById("password-modal");

@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 const mysql = require("mysql2/promise");
+const ExcelJS = require("exceljs");
 
 const app = express();
 app.use(cors());
@@ -44,6 +45,18 @@ function csvCell(value) {
     }
 
     return '"' + text.replace(/"/g, '""') + '"';
+}
+
+// 强制 Excel 把这一格当文本显示，避免科学计数法和 #####
+function textCell(value) {
+    const text = String(value ?? "");
+
+    // 只有数字、斜杠、冒号、空格这类安全字符，才用这个写法
+    if (/^[0-9/: ]+$/.test(text)) {
+        return '="' + text + '"';
+    }
+
+    return csvCell(text);
 }
 
 // 公开名单：只返回姓名和年级
@@ -103,36 +116,59 @@ app.get("/api/admin/registrations", checkAdmin, async function (req, res) {
     }
 });
 
-// 管理员：导出 CSV
+// 管理员：导出 xlsx，表头 F1:G1 合并为报名时间
 app.get("/api/admin/export", checkAdmin, async function (req, res) {
+    console.log("✅ 进入新 xlsx 导出接口");
     try {
         const [rows] = await pool.query(
             "SELECT name, student_id AS studentId, phone, grade, remark, created_at AS createdAt FROM registrations ORDER BY id"
         );
 
-        const headers = ["姓名", "学号", "手机号", "年级", "备注", "报名时间"];
+        const workbook = new ExcelJS.Workbook();
+        const sheet = workbook.addWorksheet("报名表");
 
-        const lines = rows.map(function (row) {
+        const headerRow = sheet.addRow(["姓名", "学号", "手机号", "年级", "备注", "报名时间", ""]);
+        sheet.mergeCells("F1:G1");
+        headerRow.font = { bold: true };
+        headerRow.alignment = { vertical: "middle", horizontal: "center" };
+
+        sheet.columns = [
+            { width: 12 }, { width: 16 }, { width: 16 },
+            { width: 10 }, { width: 20 }, { width: 22 }, { width: 10 }
+        ];
+
+        rows.forEach(function (row) {
             const time = new Date(row.createdAt).toLocaleString("zh-CN", {
                 hour12: false,
                 timeZone: "Asia/Shanghai"
             });
 
-            return [row.name, row.studentId, row.phone, row.grade, row.remark, time]
-                .map(csvCell)
-                .join(",");
+            const r = sheet.addRow([
+                row.name || "",
+                String(row.studentId || ""),
+                String(row.phone || ""),
+                row.grade || "",
+                row.remark || "",
+                time,
+                ""
+            ]);
+            r.getCell(2).numFmt = "@";
+            r.getCell(3).numFmt = "@";
         });
 
-        // 开头的 \uFEFF 是 BOM，让 Excel 正确识别中文
-        const csv = "\uFEFF" + [headers.map(csvCell).join(","), ...lines].join("\r\n");
+        const fileName = "报名表.xlsx";
+        res.setHeader("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        res.setHeader("Content-Disposition", `attachment; filename*=UTF-8''${encodeURIComponent(fileName)}`);
+        res.setHeader("Cache-Control", "no-cache");
 
-        res.attachment("报名统计.csv");
-        res.send(csv);
+        await workbook.xlsx.write(res);
+        res.end();
     } catch (error) {
         console.error("导出失败：", error);
         res.status(500).json({ message: "导出失败，请稍后再试" });
     }
 });
+
 
 async function start() {
     try {
