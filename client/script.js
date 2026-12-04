@@ -149,7 +149,7 @@ confirmButton.addEventListener("click", async function() {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = '报名统计.csv';
+        a.download = '报名统计.xlsx';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
